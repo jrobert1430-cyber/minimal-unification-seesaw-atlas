@@ -1,0 +1,24 @@
+{
+  "title": "Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy, and Hyper-K / DUNE / FCC-hh Falsifiability Atlas",
+  "upload_type": "software",
+  "description": "AI-generated research artifact (heuristic guidance and curation: Josh Roberts; zero human authorship of mathematical derivations, Lean 4.36.0 proofs, Python verification scripts, or manuscript prose; not yet human peer-reviewed). Establishes a complete two-loop renormalization-group, electroweak vacuum-stability, and experimental falsifiability atlas for minimal two-multiplet anomaly-free non-supersymmetric completions of the Standard Model (Champion C1: S_R(8,1,0) + F_VL(3,2,1/6); Champion C2: F_VL(6bar,1,2/3) + F_M(1,5,0)) augmented by Type-I, Type-II, and Type-III neutrino seesaws, together with the constructive M_5 -> M_GUT boundary twin C2-3Sigma (F_VL(6bar,1,2/3) + 3 x F_M(1,3,0)). Includes a journal-ready LaTeX manuscript (paper/main.pdf), exact SymPy Machacek-Vaughn tensor verification and SciPy two-loop RGE engines (ALL_CONTROLS_PASSED = True), independent Blind-Critic sign-off (0 P0 / 0 P1 / 0 P2), and a standalone zero-Mathlib Lean 4.36.0 formal proof archive (M8_G3_Unification.lean, 1,342 LOC, 19/19 public theorems, 0 sorry). Code and Lean proofs are licensed Apache-2.0; manuscript and audit prose are CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "gauge coupling unification",
+    "electroweak vacuum stability",
+    "type-I seesaw",
+    "type-III seesaw",
+    "proton decay",
+    "hyper-kamiokande",
+    "fcc-hh",
+    "anomaly cancellation",
+    "machacek-vaughn rge",
+    "lean 4 formal verification"
+  ],
+  "notes": "Provenance: All derivations, Lean 4.36.0 proofs, Python scripts, and prose were generated autonomously by AI research agents guided strictly by human-supplied reasoning and verification heuristics (Josh Roberts). Dual license: Apache-2.0 (code/Lean) and CC-BY-4.0 (manuscript/prose)."
+}

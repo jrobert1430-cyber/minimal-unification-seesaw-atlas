@@ -1,0 +1,5 @@
+name = "minimal_unification_seesaw_atlas"
+defaultTargets = ["M8_G3_Unification"]
+
+[[lean_lib]]
+name = "M8_G3_Unification"

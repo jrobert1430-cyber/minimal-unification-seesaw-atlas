@@ -1,0 +1,55 @@
+{
+  "item_id": "DOI-67",
+  "repo": "minimal-unification-seesaw-atlas",
+  "verified_utc": "2026-12-10T20:50:00Z",
+  "status": "CERTIFIED",
+  "blind_critic_signoff": "audit/CRITIC_M8_SIGNOFF.md (0 P0, 0 P1, 0 P2)",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "version": "4.36.0",
+    "file": "M8_G3_Unification.lean",
+    "sha256": "e3ac7676a687d598843f140ac77492a4990f7ca2c3fdfcef3a79a3d3a2aa141f",
+    "exit_code": 0,
+    "sorry_count": 0,
+    "warning_count": 0,
+    "theorem_count": 19,
+    "mathlib_dependencies": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "python_verifiers": [
+    {
+      "script": "verify/verify_mv_rges.py",
+      "sha256": "92736c95c7f7b17be4515a6293e2b39320e508b264052bbb8624b2b97f1cb0e0",
+      "exit_code": 0,
+      "controls": "SymPy exact Machacek-Vaughn I/II/III SM + Type-I + Type-III Pauli/Half invariance PASS"
+    },
+    {
+      "script": "verify/m8_seesaw_atlas.py",
+      "sha256": "d0601559aee8af286928c6e30870a4ea12d039b435d52b6cb12320a98365a70e",
+      "role": "core 2-loop seesaw RGE & multi-branch solver library imported by verify/m8_complete_atlas.py"
+    },
+    {
+      "script": "verify/m8_complete_atlas.py",
+      "sha256": "ab781ea8d34344ea903ca57631cb48edd6cf53190eae52c295c4398b8f09b449",
+      "output": "verify/m8_atlas_results.json",
+      "output_sha256": "e1a1e8e1ad958c77614df094c5d2262dd002edd9adfa3b645bc45efe90ba6531",
+      "exit_code": 0,
+      "controls": "11/11 PASS (ALL_CONTROLS_PASSED: true)"
+    }
+  ],
+  "manuscript": {
+    "tex": "paper/main.tex",
+    "bib": "paper/references.bib",
+    "pdf": "paper/main.pdf",
+    "pdf_pages": 12,
+    "pdf_bytes": 567005,
+    "pdf_sha256": "205b43d7c23960a1317ac9be182ad309fb6eb8fd9c6e8a0402cefc3f207839ba",
+    "build_exit_code": 0,
+    "latex_errors": 0,
+    "undefined_refs_or_citations": 0
+  }
+}

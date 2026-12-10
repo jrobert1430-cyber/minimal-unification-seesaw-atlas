@@ -1,0 +1,558 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!55!black,
+  pdftitle={Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy, and Hyper-K / DUNE / FCC-hh Falsifiability Atlas},
+  pdfauthor={Autonomous AI Research Agents (Heuristic Guidance and Curation: Josh Roberts)}
+]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\TeV}{\,\mathrm{TeV}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\yr}{\,\mathrm{yr}}
+\newcommand{\MGUT}{M_{\mathrm{GUT}}}
+\newcommand{\aGinv}{\alpha_{\mathrm{GUT}}^{-1}}
+\newcommand{\Lqg}{\Lambda_{\mathrm{QG}}}
+\newcommand{\minlam}{\min\lambda}
+\newcommand{\taup}{\tau_p}
+\newcommand{\MN}{M_N}
+\newcommand{\MSig}{M_\Sigma}
+\newcommand{\yS}{y_\Sigma}
+\newcommand{\ynu}{y_\nu}
+\newcommand{\Zsix}{\mathbb{Z}_6}
+
+\title{\vspace{-1.2em}\textbf{Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy, and Hyper-K / DUNE / FCC-hh Falsifiability Atlas}}
+
+\author{Autonomous AI Research Agents\\
+\normalsize\textnormal{Heuristic Guidance \& Curation: Josh Roberts}\thanks{There was no human authorship of the mathematical derivations, Lean~4.36.0 proofs, Python verification scripts, or manuscript prose. Human intervention (Josh Roberts) was restricted strictly to supplying high-level problem framing and epistemic/reasoning heuristics for autonomous LLM research agents, and curating the resulting repository (see Section~\ref{sec:disclosure}). Lean~4.36.0 proof archive: \texttt{M8\_G3\_Unification.lean} (SHA-256 \texttt{e3ac7676a687d598\allowbreak 843f140ac77492a4\allowbreak 990f7ca2c3fdfcef\allowbreak 3a79a3d3a2aa141f}).}}
+
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+In the pure Standard Model (SM) anchored to PDG~2024 inputs ($m_t = 172.57\GeV$, $m_h = 125.20\GeV$, $\alpha_s(M_Z) = 0.1180$, $M_W = 80.3692\GeV$), the three gauge couplings miss exact unification and the Higgs quartic coupling runs negative ($\minlam = -0.011293$, a $-6.00\sigma$ instability relative to $m_t^* = 170.829\GeV$). Two minimal two-multiplet anomaly-free non-supersymmetric completions---\textbf{Champion~C1} ($S_R(8,1,0) + F_{\mathrm{VL}}(3,2,1/6)$) and \textbf{Champion~C2} ($F_{\mathrm{VL}}(\bar{6},1,2/3) + F_M(1,5,0)$)---simultaneously restore exact two-loop gauge unification and electroweak vacuum stability ($\minlam > 0$), yet leave active neutrino masses ($m_\nu \sim 0.05\eV$) unexplained. We establish a complete two-loop renormalization-group, vacuum-stability, and experimental falsifiability atlas for Champions~C1 and~C2 augmented with Type-I, Type-II, and Type-III seesaw sectors, backed by exact SymPy Machacek--Vaughn tensor verifications, multi-branch two-loop SciPy integrations (\texttt{ALL\_CONTROLS\_PASSED = True}), and a standalone zero-Mathlib Lean~4.36.0 formal proof archive (\texttt{M8\_G3\_Unification.lean}, 1,342 lines, 19/19 public theorems, 0~\texttt{sorry}).
+
+Four main results emerge. First, we prove an exact \textbf{convention-invariant $5\times$ destabilization law}: at fixed $(m_\nu, M, v)$, the one-loop Higgs-quartic Yukawa beta shift of a Type-III Majorana triplet $F_M(1,3,0)$ is $\Delta\beta_\lambda^{(1)}(y^4) = -40 M_\Sigma^2 m_\nu^2 / v^4$, identically $5\times$ steeper than Type-I right-handed neutrinos ($-8 M_N^2 m_\nu^2 / v^4$) under both Pauli ($\tau^a$) and half-Pauli ($\tau^a/2$) normalizations. Second, \textbf{Type-I seesaw} ($3\times F_M(1,1,0)$) preserves unification identically ($\Delta b = \Delta B = 0$) and leaves $+4.94$ to $+5.64$ decades of vacuum-stable headroom above the Davidson--Ibarra thermal leptogenesis floor ($10^9\GeV$) across all C1/C2 variants ($M_N^{\max} = 8.79\times 10^{13}\text{--}4.32\times 10^{14}\GeV$). Third, \textbf{Type-III seesaw} ($n_\Sigma \times F_M(1,3,0)$) exposes a sharp \textbf{C1-vs-C2 structural dichotomy}: on C1 (\texttt{C1\_common} and \texttt{C1\_split\_3TeV}), Type-III seesaw is 100\% killed for all $n_\Sigma \in \{1,2,3\}$ ($0/7$ grid survival each), whereas on C2 the exact $5:1$ $SU(2)$-index trade-off $(M_5 / M_5^{(0)})^5 \approx (\MGUT / \MSig)^{n_\Sigma}$ sustains exact two-loop unification across \emph{all} $n_\Sigma \in \{1,2,3\}$---on single-crossing Branch~0 for Hybrid $n_\Sigma = 1$ ($\MSig \in [1\TeV, 1.6436\times 10^{14}\GeV]$) and via an \textbf{inverted-slope Branch-1 double crossing} for pure Type-III $n_\Sigma = 2$ ($[1\TeV, 1.6324\times 10^{14}\GeV]$) and $n_\Sigma = 3$ ($[25.970\TeV, 1.6149\times 10^{14}\GeV]$), with $+4.00$ to $+4.01$ decades above Type-III leptogenesis ($1.6\times 10^{10}\GeV$). Taking the exact $M_5 \to \MGUT$ decoupling boundary of $n_\Sigma = 3$ isolates the standalone twin model \textbf{\texttt{C2-3Sigma}} ($F_{\mathrm{VL}}(\bar{6},1,2/3)@3\TeV + 3\times F_M(1,3,0)$) at $\MSig = 25.970\TeV$, $\MGUT = 6.6267\times 10^{15}\GeV$, $\taup(\mathrm{Nath}\ A_R=2.5) = 3.508\times 10^{34}\yr$, and strictly stronger Higgs stability ($\minlam = +0.01698$). Fourth, raising the color-sextet mass $M_6$ in C2 monotonically lowers $\MGUT$ and $\taup$, trapping C2 in a \textbf{hard bounded window} $M_6 \in [3.0, 5.34]\TeV$ (Nath $A_R=2.5$; $3.05\TeV$ at $A_R=3.0$; $7.40\TeV$ Aoki17; $12.13\TeV$ Yoo22) whose entire PDG $\pm 1\sigma$ ($[2.89, 4.21]\times 10^{34}\yr$) and two-loop re-solved $R = 2, 5$ GUT threshold bands ($[2.37, 5.13]\times 10^{34}\yr$) lie 100\% below Hyper-Kamiokande 10-year sensitivity ($7.8\times 10^{34}\yr$). Together, HL-LHC, Hyper-Kamiokande, and FCC-hh decisively test and close the C2 and \texttt{C2-3Sigma} parameter spaces.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Subject Classes:} \texttt{hep-ph} (High Energy Physics -- Phenomenology); \texttt{hep-th} (High Energy Physics -- Theory).
+
+\clearpage
+\tableofcontents
+\vspace{1.0em}
+\hrule
+\vspace{1.0em}
+
+% ============================================================================
+\section{Introduction, Baseline Controls, and Scope Boundaries}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Standard Model Failures and Minimal Two-Multiplet Unification}
+Extrapolated to high energies with PDG~2024 electroweak and strong inputs~\cite{PDG2024} ($m_t = 172.57 \pm 0.29\GeV$, $m_h = 125.20 \pm 0.11\GeV$, $\alpha_s(M_Z) = 0.1180 \pm 0.0009$, $M_W = 80.3692\GeV$, $v = 246.21965\GeV$), the pure Standard Model exhibits two well-known structural deficits below the reduced Planck mass $M_{\mathrm{Pl,red}} = 2.4353232\times 10^{18}\GeV$:
+\begin{enumerate}
+  \item \textbf{Failure of Gauge Coupling Unification:} The three GUT-normalized couplings $\alpha_1^{-1}(\mu) = (3/5)\cdot 4\pi/g_Y^2$, $\alpha_2^{-1}(\mu) = 4\pi/g_2^2$, and $\alpha_3^{-1}(\mu) = 4\pi/g_3^2$ fail to intersect at a common unification scale $\MGUT$.
+  \item \textbf{Electroweak Vacuum Metastability:} Matching at $\mu = m_t$ using the standard NNLO threshold parametrization~\cite{Buttazzo2013} and integrating the full two-loop SM renormalization group equations (RGEs)~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985,LuoWangXiao2003} drives the Higgs quartic coupling $\lambda(\mu)$ negative below the species scale $\Lqg$:
+  \begin{equation}
+    \minlam_{\mathrm{SM}} = -0.011293, \qquad m_t^* = 170.829\GeV \quad (-6.00\sigma\text{ below } m_t = 172.57\GeV),
+    \label{eq:sm_control}
+  \end{equation}
+  reproducing the established Buttazzo et al.\ near-criticality baseline~\cite{Buttazzo2013}.
+\end{enumerate}
+
+Minimal anomaly-free, $\Zsix$-compatible non-supersymmetric completions that simultaneously repair both failures with only two beyond-the-Standard-Model (BSM) multiplets are anchored by two benchmark champions:
+\begin{itemize}
+  \item \textbf{Champion~C1:} $S_R(8,1,0) + F_{\mathrm{VL}}(3,2,1/6)$ (a real color-octet scalar plus a vector-like quark doublet), featuring a common-scale solution (\texttt{C1\_common}, $M = 36.937\TeV$) and a split collider-accessible benchmark (\texttt{C1\_split\_3TeV}, $M_8 = 3.0\TeV$, $M_Q = 18.013\TeV$).
+  \item \textbf{Champion~C2:} $F_{\mathrm{VL}}(\bar{6},1,2/3) + F_M(1,5,0)$ (a vector-like color-sextet fermion at $M_6 = 3.0\TeV$ plus an electroweak Majorana quintuplet at $M_5 = 1.3884\times 10^9\GeV$).
+\end{itemize}
+Table~\ref{tab:controls} summarizes the verified baseline parameters of the pure SM and both champions, including thermal and species degree-of-freedom counts ($\mathrm{dof}_{\mathrm{th}}$, $\mathrm{dof}_{\mathrm{sp}}$) and the Dvali species scale $\Lqg^{\mathrm{th}} = M_{\mathrm{Pl,red}}/\sqrt{N_{\mathrm{th}}}$~\cite{Dvali2010} (with SM baseline $N_{\mathrm{th,SM}} = 106.75$, $N_{\mathrm{sp,SM}} = 118$).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Baseline Model & Mass Spectrum & $\MGUT$ ($\GeV$) & $\aGinv$ & $\minlam$ ($m_t^*$) & $\taup$ N/Y ($2.5$, $\yr$) & $\Lqg^{\mathrm{th}}$ ($\GeV$) \\
+\midrule
+Pure SM (PDG 2024) & --- & No unif. & --- & $-0.01129$ ($170.83$) & --- & $2.357\!\times\!10^{17}$ \\
+\texttt{C1\_common} & $M = 36.94\TeV$ & $1.440\!\times\!10^{16}$ & $36.98$ & $+0.00115$ ($172.76$) & $1.37/2.31\!\times\!10^{36}$ & $2.090\!\times\!10^{17}$ \\
+\texttt{C1\_split\_3TeV} & $M_8\!=\!3, M_Q\!=\!18.01\TeV$ & $1.888\!\times\!10^{16}$ & $36.78$ & $+0.00366$ ($173.19$) & $4.00/6.74\!\times\!10^{36}$ & $2.090\!\times\!10^{17}$ \\
+\texttt{C2\_3TeV} & $M_6\!=\!3\TeV, M_5\!=\!1.39\!\times\!10^9\GeV$ & $6.618\!\times\!10^{15}$ & $27.97$ & $+0.01286$ ($174.92$) & $3.49/5.89\!\times\!10^{34}$ & $2.084\!\times\!10^{17}$ \\
+\texttt{C2-3Sigma} (Sec.~\ref{sec:type3}) & $M_6\!=\!3, \MSig\!=\!25.97\TeV$ & $6.627\!\times\!10^{15}$ & $27.96$ & $+0.01698$ & $3.51/5.92\!\times\!10^{34}$ & $2.033\!\times\!10^{17}$ \\
+\bottomrule
+\end{tabular}
+\caption{Verified two-loop control benchmarks anchored to PDG~2024 inputs~\cite{PDG2024} (reproduced by \texttt{verify/m8\_complete\_atlas.py}, \texttt{ALL\_CONTROLS\_PASSED = True}). Critical top masses $m_t^*$ are in $\GeV$; proton lifetimes correspond to $p \to e^+\pi^0$ with $A_R = 2.5$ using Nath--Fileviez~P\'erez (N)~\cite{NathPerez2007} and Yoo et al.~2022 (Y)~\cite{Yoo2022} matrix elements.}
+\label{tab:controls}
+\end{table}
+
+\subsection{Central Questions and Explicit Scope Boundaries}
+Neither Champion~C1 nor Champion~C2 generates light active neutrino masses ($m_\nu \sim 0.05\eV$). Embedding a minimal neutrino seesaw sector---Type-I right-handed Majorana singlets $F_M(1,1,0)$~\cite{Minkowski1977}, Type-II complex scalar triplets $S_C(1,3,1)$, or Type-III Majorana fermion triplets $F_M(1,3,0)$~\cite{Foot1989}---directly tests whether gauge unification, electroweak vacuum stability ($\minlam > 0$ up to $\Lqg^{\mathrm{th}}$), proton stability ($\tau(p \to e^+\pi^0) > 2.4\times 10^{34}\yr$ from Super-Kamiokande~\cite{SuperK2020}), and thermal leptogenesis~\cite{DavidsonIbarra2002,Hambye2004} can coexist, and determines whether Hyper-Kamiokande~\cite{HyperK2018}, DUNE~\cite{DUNE2021}, HL-LHC, and FCC-hh~\cite{FCChh2019} can decisively falsify the surviving parameter spaces.
+
+\paragraph{Explicit Scope Boundaries.}
+All proton-decay ceilings in Section~\ref{sec:atlas} assume standard minimal $SU(5)$ $X,Y$-boson dimension-6 gauge mediation without fine-tuned flavor-mixing cancellations ($V_{UD}$ suppression) or large ($R > 5$) split GUT-scale threshold spectra. All vacuum-stability ceilings assume tree-level seesaw matching without extra scalar Higgs portals (indeed, we verify explicitly in Section~\ref{sec:type3} that a Type-II scalar triplet $S_C(1,3,1)$ at $10^{10}\GeV$ already fails Super-Kamiokande on both C1 and C2).
+
+% ============================================================================
+\section{Exact Group-Theoretic Invariants, Anomaly Obstructions, and Unification Structure}
+\label{sec:grouptheory}
+% ============================================================================
+
+Every discrete group-theoretic, anomaly-cancellation, and one- and two-loop gauge coefficient used in our atlas is formalized from first principles in the standalone Lean~4.36.0 archive \texttt{M8\_G3\_Unification.lean} (19/19 public theorems, 0~\texttt{sorry}; full ledger in Appendix~\ref{app:lean}).
+
+\subsection{\texorpdfstring{$SU(3)$ and $SU(2)$}{SU(3) and SU(2)} Representation Primitives and Witten Global Anomaly}
+For an $SU(3)$ irreducible representation with Dynkin labels $(p,q)$,
+\begin{equation}
+  d_3(p,q) = \frac{(p+1)(q+1)(p+q+2)}{2}, \qquad
+  C_2(p,q) = \frac{p^2 + pq + q^2 + 3p + 3q}{3}, \qquad
+  S_2(p,q) = \frac{d_3(p,q)\,C_2(p,q)}{8},
+\end{equation}
+and the cubic $SU(3)^3$ anomaly coefficient is $A(p,q) = A_{\mathrm{num}}(p,q)/120$ with $A_{\mathrm{num}}(p,q) = (p-q)(p+2q+3)(2p+q+3)(p+1)(q+1)(p+q+2)$. Theorem~\texttt{su3\_A\_divisible} proves $120 \mid A_{\mathrm{num}}(p,q)$ universally for all $(p,q)\in\mathbb{N}^2$. For an $SU(2)$ irrep of dimension $d \ge 1$, $C_2(d) = (d^2-1)/4$, $S_2(d) = d(d^2-1)/12$, and the Witten global anomaly index~\cite{Witten1982} is $w(d) = 2 S_2(d) = d(d^2-1)/6$.
+
+\begin{theorem}[Witten Divisibility and Parity; Lean \texttt{witten\_divisibility\_and\_parity}]
+For every $SU(2)$ dimension $d \ge 1$, $6 \mid d(d^2-1)$ and $w(d) \equiv 1 \pmod{2}$ if and only if $d \equiv 2 \pmod{4}$.
+\end{theorem}
+
+The structural potency of Champion~C2 stems directly from the exact color-sextet Casimir and Dynkin enhancements (\texttt{color\_sextet\_casimir\_enhancement}):
+\begin{equation}
+  S_2(6) = \frac{5}{2} = 5\,S_2(3), \qquad
+  C_2(6) = \frac{10}{3} = \frac{5}{2}\,C_2(3) > C_2(8) = 3,
+\end{equation}
+which drives a large positive two-loop color shift $\Delta B_{33}(\mathrm{C2}) = 250/3$ (versus $\Delta B_{33}(\mathrm{C1}) = 139/3$), raising $g_3$ and stabilizing the Higgs quartic coupling to $\minlam = +0.012861$ ($m_t^* = 174.922\GeV$, $+8.11\sigma$).
+
+\subsection{Universal \texorpdfstring{$n=3$ Chiral $\Zsix$}{n=3 Chiral Z6} Parity Obstruction and Colored-State Necessity}
+Why are minimal completions forced into vector-like or real/self-conjugate multiplets? Consider three uncolored chiral Weyl multiplets $(1, d_i, Y_i)$ ($i=1,2,3$) satisfying the gravitational, mixed $SU(2)^2\text{--}U(1)_Y$, and cubic $U(1)_Y^3$ anomaly equations:
+\begin{equation}
+  \sum_{i=1}^3 d_i Y_i = 0, \qquad
+  \sum_{i=1}^3 d_i (d_i^2 - 1) Y_i = 0, \qquad
+  \sum_{i=1}^3 d_i Y_i^3 = 0.
+\end{equation}
+On the one-dimensional kernel of the two linear equations, $Y_1 = d_2 d_3 (d_3^2 - d_2^2)$ (and cyclic permutations), Theorem~\texttt{n3\_anomaly\_factorization} establishes the exact algebraic identity
+\begin{multline}
+  \sum_{i=1}^3 d_i Y_i^3 = -d_1 d_2 d_3 (d_1^2-d_2^2)(d_1^2-d_3^2)(d_2^2-d_3^2) \\
+  \times (d_1-d_2-d_3)(d_1-d_2+d_3)(d_1+d_2-d_3)(d_1+d_2+d_3).
+\end{multline}
+For ordered dimensions $0 < d_1 < d_2 < d_3$, non-trivial anomaly cancellation therefore forces $d_3 = d_1 + d_2$ (\texttt{n3\_chiral\_forces\_d3\_eq\_sum}). Imposing SM $\Zsix$ charge quantization ($d_i$ odd $\Leftrightarrow$ integer $Y_i$; $d_i$ even $\Leftrightarrow$ half-integer $Y_i$) then triggers a universal parity contradiction (\texttt{n3\_chiral\_z6\_parity\_obstruction\_universal}), ruling out every minimal three-field chiral color-singlet extension. (Note that our non-vacuity witness \texttt{m8\_non\_vacuity\_witness} exhibits $(d_1,d_2,d_3)=(1,2,3)$, $(Y_1,Y_2,Y_3)=(5,-4,1)$, proving that the $\Zsix$ quantization condition is strictly necessary.)
+
+Furthermore, Theorem~\texttt{colored\_state\_necessity\_1loop} proves that raising the $(\alpha_1^{-1},\alpha_3^{-1})$ meeting scale $M_{13}$ above the pure-SM ceiling strictly requires $\Delta b_3 > 0$, mandating colored BSM states such as $S_R(8,1,0)$, $F_{\mathrm{VL}}(3,2,1/6)$, or $F_{\mathrm{VL}}(\bar{6},1,2/3)$.
+
+\subsection{Exact One- and Two-Loop Gauge Shifts for Champions and Seesaw Fields}
+Table~\ref{tab:gauge_shifts} compiles the exact rational one-loop $\Delta b_a$ and diagonal two-loop $\Delta B_{aa}$ shifts, degree-of-freedom counts, and $\Zsix$/anomaly closure certified in Lean theorems \texttt{sm\_\allowbreak machacek\_\allowbreak vaughn\_\allowbreak exact}, \texttt{championA\_\allowbreak exact}, \texttt{championB\_\allowbreak exact}, \texttt{seesaw\_\allowbreak typeI\_\allowbreak gauge\_\allowbreak invariance}, \texttt{seesaw\_\allowbreak typeIII\_\allowbreak exact}, \texttt{champions\_\allowbreak twoloop\_\allowbreak benchmarks}, and \texttt{championB\_\allowbreak 3Sigma\_\allowbreak sideways\_\allowbreak exact}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Sector / Model & $(\Delta b_1, \Delta b_2, \Delta b_3)$ & $\Delta B_{11}$ & $\Delta B_{22}$ & $\Delta B_{33}$ & $\mathrm{dof}_{\mathrm{th}}$ & $\mathrm{dof}_{\mathrm{sp}}$ & $\Zsix$ \& Anom. \\
+\midrule
+SM baseline ($b_{\mathrm{SM}}, B_{\mathrm{SM}}$) & $(\frac{41}{10}, -\frac{19}{6}, -7)$ & $\frac{199}{50}$ & $\frac{35}{6}$ & $-26$ & $\frac{427}{4}$ & $118$ & Exact \\
+\midrule
+Champion~C1: $S_R(8,1,0)+F_{\mathrm{VL}}(3,2,\frac{1}{6})$ & $(\frac{2}{15}, 2, \frac{11}{6})$ & $\frac{2}{225}$ & $\frac{49}{2}$ & $\frac{139}{3}$ & $29$ & $32$ & Exact \\
+Champion~C2: $F_{\mathrm{VL}}(\bar{6},1,\frac{2}{3})+F_M(1,5,0)$ & $(\frac{32}{15}, \frac{20}{3}, \frac{10}{3})$ & $\frac{128}{75}$ & $\frac{560}{3}$ & $\frac{250}{3}$ & $\frac{119}{4}$ & $34$ & Exact \\
+Type-I $F_M(1,1,0)$ (per copy) & $(0, 0, 0)$ & $0$ & $0$ & $0$ & $\frac{7}{4}$ & $2$ & Exact \\
+Type-III $F_M(1,3,0)$ (per copy) & $(0, \frac{4}{3}, 0)$ & $0$ & $\frac{64}{3}$ & $0$ & $\frac{21}{4}$ & $6$ & Exact \\
+Twin \texttt{C2-3Sigma}: $F_{\mathrm{VL}}(\bar{6},1,\frac{2}{3})+3 F_M(1,3,0)$ & $(\frac{32}{15}, 4, \frac{10}{3})$ & $\frac{128}{75}$ & $64$ & $\frac{250}{3}$ & $\frac{147}{4}$ & $42$ & Exact \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational Machacek--Vaughn one- and two-loop gauge shifts and degrees of freedom certified in \texttt{M8\_G3\_Unification.lean}. Non-zero off-diagonal shifts for \texttt{C2-3Sigma} are $\Delta B_{13} = 64/3$ and $\Delta B_{31} = 8/3$.}
+\label{tab:gauge_shifts}
+\end{table}
+
+% ============================================================================
+\section{Two-Loop Seesaw RGEs and the Convention-Invariant \texorpdfstring{$5\times$}{5x} Destabilization Law}
+\label{sec:rges}
+% ============================================================================
+
+\subsection{Exact Matching and Convention Invariance between Pauli and Half-Pauli Normalizations}
+Using the Buttazzo scalar potential normalization $V(H) = \lambda |H|^4$~\cite{Buttazzo2013}, we parameterize $n_I$ degenerate Type-I Majorana singlets $N_R \sim F_M(1,1,0)$ and $n_{\mathrm{III}}$ degenerate Type-III Majorana triplets $\Sigma^a \sim F_M(1,3,0)$ ($a=1,2,3$) with canonical kinetic terms $\sum_a (\Sigma^a)^2 = \Sigma_0^2 + 2\Sigma^+\Sigma^-$ via
+\begin{equation}
+  -\mathcal{L}_Y^{\mathrm{I}} = \ynu\,\bar{L}\tilde{H} N_R + \mathrm{h.c.}, \qquad
+  -\mathcal{L}_Y^{\mathrm{III,P}} = \yS\,\bar{L}(\tau^a \Sigma^a)\tilde{H} + \mathrm{h.c.}, \qquad
+  -\mathcal{L}_Y^{\mathrm{III,H}} = y_{\Sigma,H}\,\bar{L}\!\left(\frac{\tau^a}{2}\Sigma^a\right)\!\tilde{H} + \mathrm{h.c.}
+\end{equation}
+Integrating out the heavy Majorana states at $\langle H^{0*}\rangle = v/\sqrt{2}$ yields the tree-level light neutrino mass matching
+\begin{equation}
+  m_\nu = \frac{v^2 \ynu^2}{2 \MN} = \frac{v^2 \yS^2}{2 \MSig} = \frac{v^2 y_{\Sigma,H}^2}{8 \MSig}
+  \quad\Longrightarrow\quad
+  \ynu^2 = \yS^2 = \frac{2 M m_\nu}{v^2}, \qquad y_{\Sigma,H}^2 = \frac{8 \MSig m_\nu}{v^2}.
+\end{equation}
+Explicitly contracting the Machacek--Vaughn tensors~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985} in \texttt{verify/verify\_mv\_rges.py} (after recovering all SM top, bottom, and tau one- and two-loop coefficients exactly as a control) produces the one-loop Higgs quartic Yukawa destabilization terms:
+\begin{equation}
+  \Delta\beta_\lambda^{(1,\mathrm{I})}(y^4) = -2\ynu^4, \qquad
+  \Delta\beta_\lambda^{(1,\mathrm{III,P})}(y^4) = -10\yS^4, \qquad
+  \Delta\beta_\lambda^{(1,\mathrm{III,H})}(y^4) = -\frac{5}{8}y_{\Sigma,H}^4.
+\end{equation}
+
+\begin{theorem}[Convention-Invariant $5\times$ Physical Destabilization Ratio; Lean \texttt{type3\_\allowbreak vs\_\allowbreak type1\_\allowbreak physical\_\allowbreak destabilization\_\allowbreak 5x}]
+For any $m_\nu, M \in \mathbb{Q}$ and Higgs VEV $v \neq 0$, both the Pauli ($\tau^a$) and half-Pauli ($\tau^a/2$) Type-III normalizations yield the identical physical Higgs-quartic beta shift
+\begin{equation}
+  \Delta\beta_\lambda^{(1,\mathrm{III,P})}(y^4) = \Delta\beta_\lambda^{(1,\mathrm{III,H})}(y^4) = -\frac{40 M^2 m_\nu^2}{v^4} = 5\,\Delta\beta_\lambda^{(1,\mathrm{I})}(y^4),
+\end{equation}
+where $\Delta\beta_\lambda^{(1,\mathrm{I})}(y^4) = -8 M^2 m_\nu^2 / v^4$.
+\end{theorem}
+
+Numerically in \texttt{verify/m8\_seesaw\_atlas.py}, the instantaneous ratio at $\lambda = 0$ evaluates to $5.000000000000\times$ (exact to machine precision). When integrated along the RG flow above $M = 10^{12}\GeV$ without gauge shifts, the larger negative $SU(2)_L$ anomalous dimension of the triplet ($\Delta\beta_{\yS}^{(1)}/\yS \supset -\frac{33}{4} g_2^2$ versus $-\frac{9}{4} g_2^2$ for $\ynu$) softens the integrated $\Delta\lambda(\Lqg)$ ratio to $2.7239\times$.
+
+\subsection{Two-Loop Yukawa Coefficients and Bounded Scheme Sensitivity}
+In \texttt{verify/m8\_seesaw\_atlas.py}, the two-loop seesaw Yukawa contributions to $\beta_\lambda^{(2)}$ (without outer factor of~2) are fixed uniquely from the Machacek--Vaughn~III contractions~\cite{MachacekVaughn1985} (matching Elias-Mir\'o et al.~\cite{EliasMiro2012} for Type-I):
+\begin{align}
+  \Delta\beta_\lambda^{(2,\mathrm{I})} &= n_I \!\Bigl[-48\lambda^2 \ynu^2 + \lambda \ynu^2\!\left(-\ynu^2 + \tfrac{15}{2} g_2^2 + \tfrac{3}{2} g_1^2\right) + 10 \ynu^6 \nonumber\\
+  &\qquad\quad + \ynu^2\!\left(-\tfrac{3}{4} g_2^4 - \tfrac{9}{100} g_1^4 - \tfrac{3}{10} g_2^2 g_1^2\right)\Bigr], \\
+  \Delta\beta_\lambda^{(2,\mathrm{III})} &= n_{\mathrm{III}} \!\Bigl[-144\lambda^2 \yS^2 + \lambda \yS^2\!\left(-5\yS^2 + \tfrac{165}{2} g_2^2 + \tfrac{9}{2} g_1^2\right) + 94 \yS^6 \nonumber\\
+  &\qquad\quad + 16 g_2^2 \yS^4 + \yS^2\!\left(\tfrac{7}{4} g_2^4 - \tfrac{27}{100} g_1^4 - \tfrac{57}{10} g_2^2 g_1^2\right)\Bigr].
+\end{align}
+All $g^4 y^2$ coefficients are uniquely determined by 11/11 SM control contractions. For the $g_2^2 \yS^4$ term, because the tensor combination $F_k + G_k = \frac{1}{2} C_H T_D$ is identically collinear across all SM and Type-I controls (where one fermion is an $SU(2)_L$ singlet), our primary engine uses the exact Machacek--Vaughn~III $c_H = 0$ gauge-exchange basis ($+16 g_2^2 \yS^4$, matching 12/12 SM+Type-I controls). Crucially, we explicitly bound the residual two-loop Yukawa scheme sensitivity across $\{\text{MV~III } +16,\; \text{collinear } -40,\; \text{1L-yuk}\}$ on Hybrid~C2: $M_\Sigma^{\max} = 1.6436\times 10^{14}\GeV$ ($\text{MV~III } +16$) versus $1.6357\times 10^{14}\GeV$ ($\text{1L-yuk}$, $0.48\%$) and $1.6312\times 10^{14}\GeV$ ($\text{collinear } -40$, $0.75\%$), confirming a total two-loop scheme uncertainty of at most $0.75\%$.
+
+% ============================================================================
+\section{Type-I Seesaw Vacuum-Stability Ceilings vs.\ Leptogenesis and Naturalness}
+\label{sec:type1}
+% ============================================================================
+
+Because $F_M(1,1,0)$ is a complete SM gauge singlet ($\Delta b_a = 0$, $\Delta B_{ab} = 0$, Lean \texttt{seesaw\_typeI\_gauge\_invariance}), adding three right-handed neutrinos leaves exact two-loop gauge unification and proton lifetime predictions identically untouched, while reducing $\Lqg^{\mathrm{th}}$ modestly to $2.051\times 10^{17}\GeV$ (C1) and $2.045\times 10^{17}\GeV$ (C2). The sole constraint is therefore electroweak vacuum stability ($\minlam \ge 0$ up to $\Lqg^{\mathrm{th}}$), which imposes an upper ceiling $\MN^{\max}$ on the heavy Majorana scale once the active neutrino mass benchmark is fixed:
+\begin{itemize}
+  \item \textbf{Normal Hierarchy (NH):} $n_{\mathrm{act}} = 1$, $m_3 = 0.0501\eV$.
+  \item \textbf{Quasi-Degenerate DESI~DR2 (QD DESI):} $n_{\mathrm{act}} = 3$, $\sum m_\nu = 0.072\eV$ ($m_i = 0.024\eV$).
+  \item \textbf{Quasi-Degenerate Planck (QD Planck):} $n_{\mathrm{act}} = 3$, $\sum m_\nu = 0.12\eV$ ($m_i = 0.040\eV$).
+\end{itemize}
+
+Table~\ref{tab:type1} presents the exact two-loop stability ceilings across all nine model-benchmark combinations, together with one-loop Yukawa sensitivity checks. Every single benchmark clears the Davidson--Ibarra unflavored thermal leptogenesis lower bound ($M_1 \ge 10^9\GeV$)~\cite{DavidsonIbarra2002} by \textbf{$+4.94$ to $+5.64$ decades} and trivially accommodates the Vissani finite-naturalness scale ($\MN \lesssim 7\times 10^7\GeV$)~\cite{Vissani1998} inside the strictly stable region. As an external control, for pure SM at $m_t = 170.5\GeV$ ($\minlam = +0.002108$), we obtain $\MN^{\max}(\mathrm{NH}) = 8.731\times 10^{13}\GeV$ ($\ynu^{\max} = 0.3799$), consistent with Ref.~\cite{EliasMiro2012}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Model & Neutrino Benchmark & $\MN^{\max}$ (2L, $\GeV$) & $\MN^{\max}$ (1L, $\GeV$) & 2L/1L Diff & $\ynu^{\max}$ & $> 10^9\GeV$ \\
+\midrule
+\texttt{C1\_common} & NH ($m_3 = 0.0501\eV$, $n_{\mathrm{act}}=1$) & $1.2662\times 10^{14}$ & $1.2635\times 10^{14}$ & $0.22\%$ & $0.4575$ & $+5.10\text{ dec}$ \\
+\texttt{C1\_common} & QD DESI~DR2 ($\sum m_\nu = 0.072\eV$) & $1.5330\times 10^{14}$ & $1.5332\times 10^{14}$ & $0.01\%$ & $0.3484$ & $+5.19\text{ dec}$ \\
+\texttt{C1\_common} & QD Planck ($\sum m_\nu = 0.12\eV$) & $8.7882\times 10^{13}$ & $8.7905\times 10^{13}$ & $0.03\%$ & $0.3405$ & $+4.94\text{ dec}$ \\
+\midrule
+\texttt{C1\_split\_3TeV} & NH ($0.0501\eV$) & $1.7083\times 10^{14}$ & $1.7021\times 10^{14}$ & $0.36\%$ & $0.5314$ & $+5.23\text{ dec}$ \\
+\texttt{C1\_split\_3TeV} & QD DESI~DR2 ($0.072\eV$) & $2.0768\times 10^{14}$ & $2.0744\times 10^{14}$ & $0.11\%$ & $0.4055$ & $+5.32\text{ dec}$ \\
+\texttt{C1\_split\_3TeV} & QD Planck ($0.12\eV$) & $1.1975\times 10^{14}$ & $1.1964\times 10^{14}$ & $0.09\%$ & $0.3975$ & $+5.08\text{ dec}$ \\
+\midrule
+\texttt{C2\_3TeV} & NH ($0.0501\eV$) & $3.5197\times 10^{14}$ & $3.4894\times 10^{14}$ & $0.86\%$ & $0.7627$ & $+5.55\text{ dec}$ \\
+\texttt{C2\_3TeV} & QD DESI~DR2 ($0.072\eV$) & $4.3193\times 10^{14}$ & $4.3008\times 10^{14}$ & $0.43\%$ & $0.5848$ & $+5.64\text{ dec}$ \\
+\texttt{C2\_3TeV} & QD Planck ($0.12\eV$) & $2.4841\times 10^{14}$ & $2.4743\times 10^{14}$ & $0.39\%$ & $0.5725$ & $+5.40\text{ dec}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact two-loop Type-I seesaw ($3\times F_M(1,1,0)$) vacuum-stability ceilings $\MN^{\max}$ across Champions~C1 and~C2. All nine benchmarks preserve exact unification and clear both Davidson--Ibarra leptogenesis ($10^9\GeV$)~\cite{DavidsonIbarra2002} and Vissani naturalness ($\lesssim 7\times 10^7\GeV$)~\cite{Vissani1998}.}
+\label{tab:type1}
+\end{table}
+
+% ============================================================================
+\section{Type-III Seesaw Dichotomy, Branch-1 Double Crossing, and the \texttt{C2-3Sigma} Boundary Twin}
+\label{sec:type3}
+% ============================================================================
+
+Unlike Type-I singlets, each Type-III Majorana triplet $F_M(1,3,0)$ injects $\Delta b_2 = 4/3$ and $\Delta B_{22} = 64/3$ (Lean \texttt{seesaw\_typeIII\_exact}), modifying $SU(2)_L$ running directly and creating a sharp structural split between Champion~C1 and Champion~C2.
+
+\subsection{Complete Closure of Type-III Seesaw on Champion~C1}
+On both \texttt{C1\_common} and \texttt{C1\_split\_3TeV}, augmenting the spectrum with $n_\Sigma \in \{1, 2, 3\}$ copies of $F_M(1,3,0)$ yields \textbf{zero surviving parameter points} ($0/7$ grid points each across $\MSig \in [10^3, 10^{14}]\GeV$). Because C1 lacks an adjustable pure-$SU(2)_L$ intermediate threshold to compensate for $\Delta b_2 = \frac{4}{3} n_\Sigma$, unification either fails to exist (\texttt{NO\_UNIF\_ROOT} at low $\MSig$) or collapses $\MGUT$ so sharply that $\taup$ violates Super-Kamiokande ($3.35\times 10^{29}\text{--}1.23\times 10^{34}\yr < 2.4\times 10^{34}\yr$ on \texttt{C1\_common}). On \texttt{C1\_split\_3TeV}, the few high-$\MSig$ points ($10^{13}\text{--}10^{14}\GeV$ for $n_\Sigma=1$: $\taup = 6.61\times 10^{34}\text{--}2.30\times 10^{35}\yr$; $10^{14}\GeV$ for $n_\Sigma=2$: $\taup = 2.73\times 10^{34}\yr$) clear Super-Kamiokande but fail strictly by electroweak vacuum instability ($\minlam = -0.00361, -0.01178, -0.01463 < 0$).
+
+\subsection{Exact \texorpdfstring{$5:1$ $SU(2)$-Index}{5:1 SU(2)-Index} Trade-Off and Branch-1 Double Crossing on Champion~C2}
+Champion~C2 contains an electroweak Majorana quintuplet $F_M(1,5,0)$ whose one-loop $SU(2)_L$ beta shift is $\Delta b_2(1,5,0) = 20/3$---identically $5\times$ that of a single Type-III triplet ($\Delta b_2(1,3,0) = 4/3$). Theorem~\texttt{type3\_\allowbreak slope\_\allowbreak inversion\_\allowbreak and\_\allowbreak quintuplet\_\allowbreak casimir} certifies both this exact $1/5$ index ratio and the exact UV one-loop slope gap for $\mathrm{C2} + n_\Sigma F_M(1,3,0)$:
+\begin{equation}
+  (b_1 - b_2)_{\mathrm{UV}}^{\mathrm{1L}}(\mathrm{C2} + n_\Sigma \Sigma) = \frac{41 - 20 n_\Sigma}{15}, \qquad
+  \frac{\Delta b_2(1,3,0)}{\Delta b_2(1,5,0)} = \frac{1}{5}, \qquad
+  \Delta B_{22}(1,5,0) = \frac{560}{3}.
+  \label{eq:slope_law}
+\end{equation}
+Holding $\alpha_2^{-1}(\MGUT)$ fixed at one loop yields the exact $5:1$ $SU(2)$-index trade-off law
+\begin{equation}
+  \left(\frac{M_5}{M_5^{(0)}}\right)^5 \approx \left(\frac{\MGUT}{\MSig}\right)^{n_\Sigma},
+  \label{eq:tradeoff}
+\end{equation}
+which raises $M_5$ as $\MSig$ is lowered while locking $\MGUT \approx 6.62\times 10^{15}\GeV$ and $\taup \approx 3.49\times 10^{34}\yr$ almost invariant across eleven orders of magnitude in $\MSig$.
+
+Crucially, Eq.~\eqref{eq:slope_law} reveals a non-trivial two-loop dynamical phenomenon for $n_\Sigma \in \{2, 3\}$:
+\begin{itemize}
+  \item \textbf{Hybrid $n_\Sigma = 1$ (+ Type-I):} $(b_1 - b_2)_{\mathrm{UV}}^{\mathrm{1L}} = +7/5 > 0$, so $\alpha_1^{-1} - \alpha_2^{-1}$ crosses zero once on standard \textbf{Branch~0}. All $13/13$ grid points survive across $\MSig \in [1.0\TeV, 1.6436\times 10^{14}\GeV]$ ($M_5: 4.383\times 10^{11} \to 3.092\times 10^9\GeV$, $\minlam \in [+0.012397, +0.014581]$, $+4.01$ decades above Type-III thermal leptogenesis $1.6\times 10^{10}\GeV$~\cite{Hambye2004}).
+  \item \textbf{Pure Type-III $n_\Sigma = 2$:} $(b_1 - b_2)_{\mathrm{UV}}^{\mathrm{1L}} = +1/15$, which is inverted negative above $M_5$ by the large two-loop quintuplet Casimir term $\Delta B_{22}(1,5,0) = 560/3$. Rather than destroying unification, this slope inversion generates a \textbf{double crossing} in $\alpha_1^{-1}(\mu) - \alpha_2^{-1}(\mu)$, shifting exact three-way unification onto \textbf{Branch~1} (resolved by multi-branch \texttt{all\_crossings()} root finding in \texttt{verify/m8\_complete\_atlas.py}). All $7/7$ grid points survive across $\MSig \in [1.0\TeV, 1.6324\times 10^{14}\GeV]$ ($M_5: 1.409\times 10^{14} \to 6.918\times 10^9\GeV$, $\minlam \in [+0.012223, +0.01719]$).
+  \item \textbf{Pure Type-III $n_\Sigma = 3$:} $(b_1 - b_2)_{\mathrm{UV}}^{\mathrm{1L}} = -19/15 < 0$ already at one loop, sustaining Branch-1 unification across $6/7$ grid points for $\MSig \in [25.970\TeV, 1.6149\times 10^{14}\GeV]$ ($M_5: 7.661\times 10^{14}\GeV$ at $10^6\GeV \to 1.550\times 10^{10}\GeV$ at $10^{14}\GeV$, $\minlam \in [+0.012111, +0.014787]$). Below $\MSig = 25.970\TeV$, $M_5$ exceeds $\MGUT$ and decouples.
+\end{itemize}
+
+\subsection{Constructive \texorpdfstring{$M_5 \to \MGUT$}{M5 -> MGUT} Boundary Discovery: Standalone Twin \texttt{C2-3Sigma}}
+Setting $M_5 = \MGUT$ on the $n_\Sigma = 3$ branch decouples the quintuplet $F_M(1,5,0)$ entirely, isolating the standalone anomaly-free, $\Zsix$-compatible model \textbf{\texttt{C2-3Sigma}} ($F_{\mathrm{VL}}(\bar{6},1,2/3)@3\TeV + 3\times F_M(1,3,0)$; certified in Lean \texttt{championB\_3Sigma\_sideways\_exact}). Replacing $F_M(1,5,0)$ with $3\times F_M(1,3,0)$ eliminates the slope inversion completely ($b_1^{\mathrm{UV}} - b_2^{\mathrm{UV}} = +27/5 > 0$) and solves exact two-loop unification (residual $\Delta\alpha_3^{-1} = -6.28\times 10^{-11}$) at
+\begin{align}
+  \MSig &= 25{,}970.028\GeV \;\; (25.970\TeV), &
+  \MGUT &= 6.626652\times 10^{15}\GeV, &
+  \aGinv &= 27.9612, \nonumber \\
+  \taup(\mathrm{Nath}\ 2.5) &= 3.508\times 10^{34}\yr, &
+  \taup(\mathrm{Yoo22}\ 2.5) &= 5.917\times 10^{34}\yr, &
+  \minlam &= +0.016977.
+  \label{eq:c2_3sigma}
+\end{align}
+Thus \texttt{C2-3Sigma} simultaneously generates all three active neutrino masses via pure Type-III seesaw ($\yS \approx 6.55\times 10^{-6}$ at $25.97\TeV$), achieves \emph{strictly stronger} electroweak vacuum stability than Champion~C2 ($+0.01698$ vs.\ $+0.01286$), survives Super-Kamiokande, lies 100\% inside Hyper-Kamiokande 10-year proton-decay reach, and places its three Majorana triplets directly within the kinematic reach of FCC-hh~\cite{FCChh2019}.
+
+\paragraph{Type-II Scalar Triplet Control.}
+As a negative control, inserting a Type-II complex scalar triplet $S_C(1,3,1)$ at $10^{10}\GeV$ kills both \texttt{C1\_common} ($\MGUT = 1.846\times 10^{15}\GeV$, $\taup = 3.755\times 10^{32}\yr \ll \text{Super-K}$, $\minlam = -0.00571$) and \texttt{C2\_3TeV} ($\MGUT = 2.894\times 10^{15}\GeV$, $\taup = 1.235\times 10^{33}\yr \ll \text{Super-K}$, $\minlam = +0.01277$). Table~\ref{tab:type3} summarizes the full Type-III seesaw dichotomy.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}ccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Model + Seesaw Variant & $(b_1\!-\!b_2)_{\mathrm{UV}}^{\mathrm{1L}}$ & Survival & Exact $\MSig$ Window ($\GeV$) & Physical Mechanism \& Verdict \\
+\midrule
+\texttt{C1\_common} + $n_\Sigma\in\{1,2,3\}$ & $\ge +1.40$ & $0/7$ each & None & \textbf{100\% KILLED:} \texttt{NO\_UNIF\_ROOT} / Super-K ($3.35\times 10^{29}\text{--}1.23\times 10^{34}\yr$) + $\minlam < 0$ \\
+\texttt{C1\_split\_3TeV} + $n_\Sigma\in\{1,2,3\}$ & $\ge +1.40$ & $0/7$ each & None & \textbf{100\% KILLED:} low/mid $\MSig$ fails unif./SK; high $\MSig$ fails strictly by $\minlam < 0$ \\
+\texttt{C2\_3TeV} + Hybrid $n_\Sigma=1$ & $+7/5$ & $13/13$ (Br.~0) & $[1.0\times 10^3, 1.6436\times 10^{14}]$ & \textbf{SURVIVES} ($+4.01$ dec $> 1.6\times 10^{10}$); $M_5: 4.38\times 10^{11}\to 3.09\times 10^9\GeV$ \\
+\texttt{C2\_3TeV} + Pure $n_\Sigma=2$ & $+1/15$ & $7/7$ (Br.~1) & $[1.0\times 10^3, 1.6324\times 10^{14}]$ & \textbf{SURVIVES ON BRANCH 1} ($+4.01$ dec); $\Delta B_{22}=560/3$ creates double crossing \\
+\texttt{C2\_3TeV} + Pure $n_\Sigma=3$ & $-19/15$ & $6/7$ (Br.~1) & $[2.5970\times 10^4, 1.6149\times 10^{14}]$ & \textbf{SURVIVES ABOVE \texttt{C2-3Sigma}} ($+4.00$ dec); $M_5 > \MGUT$ below $25.970\TeV$ \\
+Twin \texttt{C2-3Sigma} ($M_5\to\MGUT$) & $+27/5$ & Boundary & $\MSig = 25{,}970.028$ & \textbf{STANDALONE TWIN:} $\taup=3.508\times 10^{34}\yr$ (HK 10\,yr) + FCC-hh + $\minlam=+0.01698$ \\
+\bottomrule
+\end{tabularx}
+\caption{Complete Type-III seesaw structural dichotomy across Champions~C1 and~C2 and the constructive \texttt{C2-3Sigma} boundary twin. Residual 2L vs.\ 1L Yukawa ceilings agree within $0.37\%\text{--}0.48\%$ ($1.6357/1.6251/1.6089\times 10^{14}\GeV$).}
+\label{tab:type3}
+\end{table}
+
+% ============================================================================
+\section{Hyper-K / DUNE / HL-LHC / FCC-hh Falsifiability Atlas and Bounded Window Theorem}
+\label{sec:atlas}
+% ============================================================================
+
+\subsection{Proton Decay Normalization and Experimental Benchmarks}
+For minimal non-supersymmetric dimension-6 $X,Y$-boson mediation, $p \to e^+\pi^0$ is the dominant nucleon decay channel (whereas DUNE's flagship $p \to K^+\bar{\nu}$ sensitivity of $\sim 1.3\times 10^{34}\yr$~\cite{DUNE2021} is suppressed in minimal gauge mediation). We evaluate the partial lifetime via Nath--Fileviez~P\'erez Eq.~(A.5)~\cite{NathPerez2007} (exact fourfold algebraic identity verified in Lean \texttt{nath\_eq\_a5\_fourfold\_identity}, quartic scaling $\taup \propto \MGUT^4/\alpha_{\mathrm{GUT}}^2$ in \texttt{proton\_lifetime\_quartic\_scaling\_and\_species\_monotonicity}):
+\begin{equation}
+  \Gamma(p \to e^+\pi^0) = \frac{\pi m_p}{2}\!\left(1 - \frac{m_\pi^2}{m_p^2}\right)^2\!\left[1 + (1 + |V_{ud}|^2)^2\right] A_R^2 \frac{\alpha_{\mathrm{GUT}}^2}{\MGUT^4}\,\langle\pi^0|(ud)_R u_L|p\rangle^2,
+\end{equation}
+comparing three hadronic matrix-element prescriptions---chiral Lagrangian Nath--Fileviez~P\'erez~\cite{NathPerez2007} ($\alpha_H = 0.0118\GeV^3$, $D=0.80$, $F=0.47$, $f_\pi = 0.1302\GeV$), Aoki et al.\ (2017) lattice ($0.131\GeV^2$)~\cite{Aoki2017}, and Yoo et al.\ (2022) physical-pion-mass lattice ($0.112\GeV^2$)~\cite{Yoo2022}---across short-distance renormalization factors $A_R \in [2.5, 3.0]$. Experimental benchmarks are Super-Kamiokande~I--IV ($2.4\times 10^{34}\yr$, 90\%~CL)~\cite{SuperK2020}, Hyper-Kamiokande 10-year ($7.8\times 10^{34}\yr$) and 20-year ($1.3\times 10^{35}\yr$)~\cite{HyperK2018}, HL-LHC colored pair production ($\sim 4\TeV$), and 100~TeV FCC-hh colored/VLQ pair production ($\sim 15\text{--}18\TeV$)~\cite{FCChh2019}.
+
+\subsection{Full Uncertainty Propagation: PDG \texorpdfstring{$\pm 1\sigma$/$\pm 2\sigma$}{+/-1sigma/+/-2sigma}, Lattice, and Re-Solved 2-Loop GUT Thresholds}
+Table~\ref{tab:atlas} compiles the complete falsifiability atlas, propagating (i) the full PDG~2024 $\pm 1\sigma$ box in $(m_t, m_h, \alpha_s(M_Z))$, (ii) full hadronic + $A_R \in [2.5, 3.0]$ variations, and (iii) exact two-loop re-solved heavy GUT threshold bands with splitting ratios $R = M_{\mathrm{heavy}}/\MGUT \in \{2, 5\}$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}lccccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Benchmark & Central (N/A/Y) & PDG $\pm 1\sigma$ (N) & Full Hadr+$A_R$ & 2L Thr $R\!=\!2$ (N) & 2L Thr $R\!=\!5$ (N) & Experimental Verdict \\
+\midrule
+\texttt{C1\_common} & $1.37/1.69/2.31\!\times\!10^{36}$ & $[0.92,2.02]\!\times\!10^{36}$ & $[0.64,3.41]\!\times\!10^{36}$ & $[0.71,2.65]\!\times\!10^{36}$ & $[0.30,6.38]\!\times\!10^{36}$ & Safe from HK 20\,yr; above FCC-hh ($36.9\TeV$) \\
+\texttt{C1\_split} & $4.00/4.93/6.74\!\times\!10^{36}$ & $[2.97,5.36]\!\times\!10^{36}$ & $[2.06,9.04]\!\times\!10^{36}$ & $[2.64,6.06]\!\times\!10^{36}$ & $[1.53,10.5]\!\times\!10^{36}$ & Safe from HK; \textbf{HL-LHC + FCC-hh probe $S_R, F_{\mathrm{VL}}$} \\
+\texttt{C2\_3TeV} & \textbf{$3.49/4.30/5.89\!\times\!10^{34}$} & \textbf{$[2.89,4.21]\!\times\!10^{34}$} & \textbf{$[2.01,7.10]\!\times\!10^{34}$} & \textbf{$[2.96,4.12]\!\times\!10^{34}$} & \textbf{$[2.37,5.13]\!\times\!10^{34}$} & \textbf{100\% BELOW HK 10\,yr ($7.8\!\times\!10^{34}\yr$)} (Yoo22 $R\!=\!5$ max $8.65\!\times\!10^{34}\yr <$ HK 20\,yr) \\
+\bottomrule
+\end{tabularx}
+\caption{Complete Hyper-Kamiokande / HL-LHC / FCC-hh falsifiability atlas (all lifetimes in years; N = Nath, A = Aoki17, Y = Yoo22 at $A_R=2.5$; Full Hadr+$A_R$ spans all three matrix elements and $A_R\in[2.5,3.0]$).}
+\label{tab:atlas}
+\end{table}
+
+\subsection{Hard Bounded Window Theorem for Champion~C2}
+Scanning the color-sextet mass $M_6$ in Champion~C2 uncovers a striking anti-correlation: raising $M_6$ \emph{monotonically lowers} $\MGUT$, $\taup$, and $\minlam$ (see full trajectory in Appendix~\ref{app:numerics}, Table~\ref{tab:c2_traj}):
+\begin{itemize}
+  \item $M_6 = 3.0\TeV$: $M_5 = 1.388\times 10^9\GeV$, $\MGUT = 6.618\times 10^{15}\GeV$, $\taup(\mathrm{Nath}\ 2.5) = 3.490\times 10^{34}\yr$ ($\mathrm{Yoo22}: 5.887\times 10^{34}\yr$), $\minlam = +0.01286$.
+  \item $M_6 = 4.0\TeV$: $M_5 = 1.546\times 10^9\GeV$, $\MGUT = 6.296\times 10^{15}\GeV$, $\taup(\mathrm{Nath}\ 2.5) = 2.892\times 10^{34}\yr$ ($\mathrm{Yoo22}: 4.880\times 10^{34}\yr$), $\minlam = +0.01159$.
+  \item $M_6 = 5.0\TeV$: $M_5 = 1.680\times 10^9\GeV$, $\MGUT = 6.060\times 10^{15}\GeV$, $\taup(\mathrm{Nath}\ 2.5) = 2.503\times 10^{34}\yr$ ($\mathrm{Yoo22}: 4.223\times 10^{34}\yr$), $\minlam = +0.01066$.
+  \item $M_6 = 8.0\TeV$: $M_5 = 2.002\times 10^9\GeV$, $\MGUT = 5.594\times 10^{15}\GeV$, $\taup(\mathrm{Nath}\ 2.5) = 1.852\times 10^{34}\yr$ (\textbf{ruled out by Super-K} $2.4\times 10^{34}\yr$ under Nath~2.5).
+\end{itemize}
+Combining the LHC color-sextet lower bound ($M_6 \gtrsim 3.0\TeV$) with the Super-Kamiokande upper ceiling traps Champion~C2 inside a compact finite mass interval:
+\begin{equation}
+  M_6^{\max}(A_R = 2.5) = \begin{cases}
+    5.337\TeV & (\text{Nath}), \\
+    7.401\TeV & (\text{Aoki17}), \\
+    12.132\TeV & (\text{Yoo22}),
+  \end{cases}
+  \qquad
+  M_6^{\max}(A_R = 3.0) = \begin{cases}
+    3.045\TeV & (\text{Nath}), \\
+    4.199\TeV & (\text{Aoki17}), \\
+    6.831\TeV & (\text{Yoo22}).
+  \end{cases}
+  \label{eq:m6_trap}
+\end{equation}
+Consequently, \textbf{either Hyper-Kamiokande 10-year running observes $p \to e^+\pi^0$ or HL-LHC / FCC-hh discovers $F_{\mathrm{VL}}(\bar{6},1,2/3)$---otherwise Champion~C2 (and \texttt{C2-3Sigma}) is completely falsified.}
+
+% ============================================================================
+\section{Machine-Checked Lean 4.36.0 Verification, Trust Boundary, and Methodology Disclosure}
+\label{sec:lean}
+% ============================================================================
+
+\subsection{Formal Architecture and Explicit Trust Boundary}
+\begin{sloppypar}
+All discrete group-theoretic identities, anomaly-cancellation obstructions, exact rational Machacek--Vaughn gauge shifts, proton-decay/species scaling laws, Type-III slope-inversion laws, and the convention-invariant $5\times$ destabilization identity are formalized in the standalone, zero-Mathlib \textbf{Lean~4.36.0} archive \texttt{M8\_G3\_Unification.lean} (1,342 lines, SHA-256 \texttt{e3ac7676a687d598\allowbreak 843f140ac77492a4\allowbreak 990f7ca2c3fdfcef\allowbreak 3a79a3d3a2aa141f}). Direct compilation via \texttt{lean M8\_G3\_Unification.lean} exits with code~0, 0 warnings, 0~\texttt{sorry}, 0~\texttt{admit}, 0 custom axioms, and strictly standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} across all 19 public theorems, including the constructive non-vacuity witness \texttt{m8\_non\_vacuity\_witness} (full ledger in Appendix~\ref{app:lean}).
+\end{sloppypar}
+
+\paragraph{Explicit Trust Boundary.}
+\begin{itemize}
+  \item \emph{Kernel-checked inside Lean~4.36.0:} Universal $120 \mid A_{\mathrm{num}}(p,q)$ divisibility; Witten global anomaly parity ($w(d)$ odd $\Leftrightarrow d \equiv 2 \pmod{4}$); color-sextet Casimir/Dynkin ratios; $n=3$ chiral anomaly factorization, $d_3 = d_1+d_2$, and universal $\Zsix$ parity obstruction; exact SM, Champion~C1, Champion~C2, Type-I, Type-III, and \texttt{C2-3Sigma} one- and two-loop gauge matrices, $\Zsix$/anomaly closure, and degrees of freedom; colored-state necessity; Nath Eq.~(A.5) fourfold identity; $\taup$ and $\Lqg$ monotonicity; $(b_1 - b_2)_{\mathrm{UV}}^{\mathrm{1L}}(\mathrm{C2}+n\Sigma) = (41-20n)/15$, $\Delta B_{22}(1,5,0)=560/3$, and $1/5$ $SU(2)$-index ratio; convention-invariant $5\times$ Type-III vs.\ Type-I quartic destabilization; and constructive non-vacuity of every conditional theorem.
+  \item \emph{Verified independently in Python (\texttt{verify/}):} Exact SymPy tensor contractions for SM $(t,b,\tau)$, Type-I, and Type-III two-loop beta functions (\texttt{verify\_mv\_rges.py}); multi-branch two-loop stiff ODE integration, root finding, PDG $\pm 1\sigma/\pm 2\sigma$ error boxes, and re-solved $R=2,5$ GUT threshold bands (\texttt{m8\_seesaw\_atlas.py}, \texttt{m8\_complete\_atlas.py}; 11/11 mandatory controls passing in \texttt{m8\_atlas\_results.json}).
+\end{itemize}
+
+\subsection{Methodology and Provenance Disclosure}
+\label{sec:disclosure}
+For complete scientific transparency, we state upfront that \textbf{there was no human authorship of the mathematical derivations, symbolic computations, numerical RGE scripts, Lean~4.36.0 proofs, or manuscript prose.} All technical work---including two-loop RGE modeling, adversarial blind-critic auditing (\texttt{audit/CRITIC\_M8\_SIGNOFF.md}), Lean~4.36.0 formalization, and manuscript drafting---was performed autonomously by large-language-model (LLM) research agents. Human intervention (Josh Roberts) was restricted strictly to problem framing, supplying general reasoning and verification heuristics (requiring decoupled blind-critic falsification, independent numerical controls, and standalone formal verification), and curating the resulting repository.
+
+This work has \textbf{not yet undergone external human peer review}. During automated adversarial blind-critic review, the workflow identified and resolved six substantive defects from Pass~1 (`1 P0, 3 P1, 2 P2`)---most notably discovering the Branch-1 double-crossing unification roots for Champion~C2 at $n_\Sigma \in \{2, 3\}$ (reversing a premature single-branch kill), fixing five two-loop Machacek--Vaughn~III Yukawa coefficients and explicitly bounding the $\le 0.75\%$ collinear scheme sensitivity, polishing the \texttt{C2-3Sigma} root to $25{,}970.028\GeV$ ($\Delta\alpha_3^{-1} = -6.28\times 10^{-11}$), and aligning all report tables with the live JSON output---before achieving certified internal sign-off (\texttt{0 residual P0 / 0 residual P1 / 0 residual P2}). Every claim rests strictly on the deterministic verification artifacts reproducible via \texttt{make all}.
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% ============================================================================
+
+Combining machine-checked anomaly and two-loop gauge invariants with exact SymPy Machacek--Vaughn tensor contractions and multi-branch two-loop RGE integration closes the seesaw and experimental falsifiability landscape for minimal two-multiplet non-supersymmetric unification:
+\begin{enumerate}
+  \item \textbf{Type-I Seesaw Universally Viable:} Three right-handed Majorana singlets preserve exact two-loop unification and provide $+4.94$ to $+5.64$ decades of vacuum-stable headroom above Davidson--Ibarra thermal leptogenesis ($10^9\GeV$) across all C1 and C2 benchmarks.
+  \item \textbf{Sharp C1-vs-C2 Type-III Dichotomy and \texttt{C2-3Sigma} Twin:} Driven by the exact convention-invariant $5\times$ quartic destabilization law and $SU(2)_L$ running, Type-III seesaw ($n_\Sigma \in \{1,2,3\}$) is 100\% killed on C1, whereas C2 survives all $n_\Sigma \in \{1,2,3\}$ via the $5:1$ $SU(2)$-index trade-off and Branch-1 double crossing up to $1.61\text{--}1.64\times 10^{14}\GeV$. Decoupling the quintuplet ($M_5 \to \MGUT$) on the $n_\Sigma = 3$ branch isolates the standalone twin \texttt{C2-3Sigma} at $\MSig = 25.970\TeV$ with $\taup = 3.51\times 10^{34}\yr$ and $\minlam = +0.01698$.
+  \item \textbf{Decisive Experimental Falsifiability:} Champion~C2 is trapped inside a finite color-sextet mass window ($M_6 \in [3.0, 5.34]\TeV$ Nath~$2.5$; $[3.0, 12.13]\TeV$ Yoo22~$2.5$) with 100\% of its PDG $\pm 1\sigma$ and $R=2,5$ GUT threshold bands below Hyper-Kamiokande 10-year sensitivity ($7.8\times 10^{34}\yr$). Together, Hyper-Kamiokande, HL-LHC, and FCC-hh will decisively prove or falsify C2, \texttt{C2-3Sigma}, and the split collider regime of C1.
+\end{enumerate}
+
+% ============================================================================
+\appendix
+\section{Complete Numerical Control Ledger and Mass Trajectories}
+\label{app:numerics}
+% ============================================================================
+
+Every numerical result in Sections~\ref{sec:intro}--\ref{sec:atlas} is deterministically reproduced by \texttt{verify/verify\_mv\_rges.py} and \texttt{verify/m8\_complete\_atlas.py}, writing \texttt{verify/m8\_atlas\_results.json}. Tables~\ref{tab:controls_11}, \ref{tab:c1_traj}, and~\ref{tab:c2_traj} archive the complete 11/11 mandatory control checks and the full C1-split and C2-$M_6$ unification trajectories.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}clc@{}}
+\toprule
+\# & Mandatory Control Check (\texttt{verify/m8\_atlas\_results.json}) & Verified Value / Status \\
+\midrule
+1 & Pure SM PDG~2024 $\minlam$ vs.\ Buttazzo baseline & $-0.01129266$ (PASS) \\
+2 & Pure SM critical top mass $m_t^*$ & $170.8294\GeV$ ($-6.002\sigma$, PASS) \\
+3 & \texttt{C1\_common} common unification mass $M_{\mathrm{common}}$ & $36.937\TeV$ (PASS) \\
+4 & \texttt{C1\_common} unification scale $\MGUT$ ($\Delta\alpha_3^{-1} = -6.38\times 10^{-12}$) & $1.4400\times 10^{16}\GeV$ (PASS) \\
+5 & \texttt{C1\_common} proton lifetime $\taup(\mathrm{Nath}\ 2.5)$ & $1.3677\times 10^{36}\yr$ (PASS) \\
+6 & \texttt{C1\_common} Higgs stability $\minlam$ ($m_t^* = 172.763\GeV$) & $+0.001151$ (PASS) \\
+7 & \texttt{C2\_3TeV} quintuplet unification mass $M_5$ & $1.3884\times 10^9\GeV$ (PASS) \\
+8 & \texttt{C2\_3TeV} unification scale $\MGUT$ & $6.6177\times 10^{15}\GeV$ (PASS) \\
+9 & \texttt{C2\_3TeV} proton lifetime $\taup(\mathrm{Nath}\ 2.5)$ & $3.4898\times 10^{34}\yr$ (PASS) \\
+10 & \texttt{C2\_3TeV} Higgs stability $\minlam$ ($m_t^* = 174.922\GeV$) & $+0.012861$ (PASS) \\
+11 & Instantaneous Type-III / Type-I $\Delta\beta_\lambda^{(1)}(\lambda=0)$ ratio & $5.000000000000\times$ (PASS) \\
+\bottomrule
+\end{tabular}
+\caption{Complete 11/11 mandatory numerical control suite (\texttt{ALL\_CONTROLS\_PASSED = True}).}
+\label{tab:controls_11}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$M_8$ ($\TeV$) & $M_Q$ ($\TeV$) & $\MGUT$ ($\GeV$) & $\aGinv$ & $\taup(\mathrm{Nath}\ 2.5)$ ($\yr$) & $\taup(\mathrm{Yoo22}\ 2.5)$ ($\yr$) & $\minlam$ \\
+\midrule
+$3.0$ & $18.01$ & $1.888\times 10^{16}$ & $36.775$ & $4.00\times 10^{36}$ & $6.74\times 10^{36}$ & $+0.00366$ \\
+$5.0$ & $20.89$ & $1.785\times 10^{16}$ & $36.817$ & $3.20\times 10^{36}$ & $5.40\times 10^{36}$ & $+0.00305$ \\
+$8.0$ & $23.92$ & $1.696\times 10^{16}$ & $36.855$ & $2.61\times 10^{36}$ & $4.41\times 10^{36}$ & $+0.00255$ \\
+$10.0$ & $25.50$ & $1.656\times 10^{16}$ & $36.873$ & $2.38\times 10^{36}$ & $4.01\times 10^{36}$ & $+0.00232$ \\
+$15.0$ & $28.63$ & $1.585\times 10^{16}$ & $36.906$ & $2.00\times 10^{36}$ & $3.37\times 10^{36}$ & $+0.00193$ \\
+$20.0$ & $31.07$ & $1.537\times 10^{16}$ & $36.929$ & $1.77\times 10^{36}$ & $2.99\times 10^{36}$ & $+0.00167$ \\
+$30.0$ & $34.84$ & $1.472\times 10^{16}$ & $36.961$ & $1.49\times 10^{36}$ & $2.52\times 10^{36}$ & $+0.00132$ \\
+$36.94$ & $36.94$ & $1.440\times 10^{16}$ & $36.978$ & $1.37\times 10^{36}$ & $2.31\times 10^{36}$ & $+0.00115$ \\
+\bottomrule
+\end{tabular}
+\caption{Champion~C1 split trajectory from $M_8 = 3.0\TeV$ to the common-scale limit $M_8 = M_Q = 36.937\TeV$.}
+\label{tab:c1_traj}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$M_6$ ($\TeV$) & $M_5$ ($\GeV$) & $\MGUT$ ($\GeV$) & $\aGinv$ & $\taup(\mathrm{Nath}\ 2.5)$ ($\yr$) & $\taup(\mathrm{Yoo22}\ 2.5)$ ($\yr$) & $\minlam$ & SK / HK~10\,yr \\
+\midrule
+$3.0$ & $1.388\times 10^9$ & $6.618\times 10^{15}$ & $27.966$ & $3.490\times 10^{34}$ & $5.887\times 10^{34}$ & $+0.01286$ & OK / PROBES \\
+$4.0$ & $1.546\times 10^9$ & $6.296\times 10^{15}$ & $28.126$ & $2.892\times 10^{34}$ & $4.880\times 10^{34}$ & $+0.01159$ & OK / PROBES \\
+$5.0$ & $1.680\times 10^9$ & $6.060\times 10^{15}$ & $28.249$ & $2.503\times 10^{34}$ & $4.223\times 10^{34}$ & $+0.01066$ & OK / PROBES \\
+$8.0$ & $2.002\times 10^9$ & $5.594\times 10^{15}$ & $28.508$ & $1.852\times 10^{34}$ & $3.124\times 10^{34}$ & $+0.00886$ & KILLED (Nath) \\
+$10.0$ & $2.174\times 10^9$ & $5.388\times 10^{15}$ & $28.630$ & $1.607\times 10^{34}$ & $2.712\times 10^{34}$ & $+0.00807$ & KILLED (Nath) \\
+$15.0$ & $2.526\times 10^9$ & $5.035\times 10^{15}$ & $28.851$ & $1.245\times 10^{34}$ & $2.100\times 10^{34}$ & $+0.00675$ & KILLED (All) \\
+$20.0$ & $2.809\times 10^9$ & $4.801\times 10^{15}$ & $29.007$ & $1.040\times 10^{34}$ & $1.755\times 10^{34}$ & $+0.00588$ & KILLED (All) \\
+\bottomrule
+\end{tabular}
+\caption{Champion~C2 color-sextet trajectory illustrating the hard bounded window $M_6 \in [3.0, 5.34]\TeV$ (Nath~$2.5$; $7.40\TeV$ Aoki17; $12.13\TeV$ Yoo22).}
+\label{tab:c2_traj}
+\end{table}
+
+\clearpage
+% ============================================================================
+\section{Complete Ledger of All 19 Lean 4.36.0 Public Theorems}
+\label{app:lean}
+% ============================================================================
+
+\begin{sloppypar}
+Table~\ref{tab:lean_ledger} catalogs every public theorem verified in \texttt{M8\_G3\_Unification.lean} (Lean~4.36.0, 1,342 lines, 0 Mathlib dependencies, 0~\texttt{sorry}, 0 warnings, SHA-256 \texttt{e3ac7676a687d598\allowbreak 843f140ac77492a4\allowbreak 990f7ca2c3fdfcef\allowbreak 3a79a3d3a2aa141f}). All 19 theorems depend exclusively on the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{sloppypar}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\# & Theorem Identifier (\texttt{M8G3Unification.*}) & Formalized Content and Exact Scope \\
+\midrule
+1 & \texttt{su3\_A\_divisible} & Universal $120 \mid A_{\mathrm{num}}(p,q)$ integrality of $SU(3)^3$ cubic anomaly \\
+2 & \texttt{witten\_divisibility\_and\_parity} & $6 \mid d(d^2-1)$ and $w(d)$ odd $\Leftrightarrow d \equiv 2 \pmod{4}$ for all $d \ge 1$ \\
+3 & \texttt{color\_sextet\_casimir\_enhancement} & Exact $S_2(6)/S_2(3) = 5$, $C_2(6)/C_2(3) = 5/2$, $C_2(6) > C_2(8)$ \\
+4 & \texttt{n3\_anomaly\_factorization} & Universal polynomial factorization of 3-field $SU(2)\times U(1)$ chiral anomalies \\
+5 & \texttt{n3\_chiral\_forces\_d3\_eq\_sum} & Nontrivial 3-multiplet chiral anomaly closure forces $d_3 = d_1 + d_2$ \\
+6 & \texttt{n3\_chiral\_z6\_parity\_obstruction\_universal} & Universal $\Zsix$ parity obstruction killing minimal 3-field chiral color-singlet extensions \\
+7 & \texttt{sm\_machacek\_vaughn\_exact} & Exact SM 1-loop $b_{\mathrm{SM}}$ and full $3\times 3$ 2-loop $B_{\mathrm{SM}}$ from Dynkin/Casimir primitives \\
+8 & \texttt{championA\_exact} & Champion~C1 exact $\Delta b$, $\mathrm{dof}_{\mathrm{th}}=29$, $\mathrm{dof}_{\mathrm{sp}}=32$, $\Zsix$, Witten, anomaly closure \\
+9 & \texttt{championB\_exact} & Champion~C2 exact $\Delta b = (\frac{32}{15},\frac{20}{3},\frac{10}{3})$, $\mathrm{dof}_{\mathrm{th}}=\frac{119}{4}$, $\mathrm{dof}_{\mathrm{sp}}=34$, $\Zsix$, anomalies \\
+10 & \texttt{seesaw\_typeI\_gauge\_invariance} & Exact $\Delta b = 0$, $\Delta B_{ab} = 0$, $\mathrm{dof}_{\mathrm{th}}=\frac{7}{4}$, $\mathrm{dof}_{\mathrm{sp}}=2$, $\Zsix$ \& anomalies for $F_M(1,1,0)$ \\
+11 & \texttt{seesaw\_typeIII\_exact} & Exact $\Delta b = (0,\frac{4}{3},0)$, $\Delta B_{22}=\frac{64}{3}$, $\mathrm{dof}_{\mathrm{th}}=\frac{21}{4}$, $\mathrm{dof}_{\mathrm{sp}}=6$, $\Zsix$ \& anomalies for $F_M(1,3,0)$ \\
+12 & \texttt{champions\_twoloop\_benchmarks} & Exact $\Delta B_{33}(\mathrm{C1})=\frac{139}{3}$, $\Delta B_{33}(\mathrm{C2})=\frac{250}{3}$, $\Delta B_{22}(\mathrm{C2})=\frac{560}{3}$ \\
+13 & \texttt{colored\_state\_necessity\_1loop} & Strict 1-loop proof that $\Delta b_3 > 0$ is necessary to lift $M_{13}$ above SM ceiling \\
+14 & \texttt{nath\_eq\_a5\_fourfold\_identity} & Exact algebraic equivalence of Nath--Fileviez~P\'erez Eq.~(A.5) proton-decay prefactor \\
+15 & \texttt{proton\_lifetime\_quartic\_scaling\_\allowbreak and\_species\_monotonicity} & Exact monotonicity of $\taup \propto \MGUT^4/\alpha_{\mathrm{GUT}}^2$, $\Lqg = M_{\mathrm{Pl}}/\sqrt{N}$, and $B_{\mathrm{test}}$ diagnostics \\
+16 & \texttt{type3\_slope\_inversion\_and\_quintuplet\_casimir} & Exact $(b_1-b_2)_{\mathrm{UV}}=(41-20n)/15$, $\Delta B_{22}(1,5,0)=\frac{560}{3}$, and $1/5$ $SU(2)$-index ratio \\
+17 & \texttt{championB\_3Sigma\_sideways\_exact} & Exact \texttt{C2-3Sigma} anomaly closure, $\Zsix$, $b_{\mathrm{UV}}=(\frac{187}{30},\frac{5}{6},-\frac{11}{3})$, $b_1-b_2=\frac{27}{5}$, $\Delta B$, DOFs \\
+18 & \texttt{type3\_vs\_type1\_physical\_destabilization\_5x} & Convention-invariant ($\tau^a$ and $\tau^a/2$) $5\times$ Type-III vs.\ Type-I quartic destabilization \\
+19 & \texttt{m8\_non\_vacuity\_witness} & Constructive non-vacuity witness for every conditional theorem in the archive \\
+\bottomrule
+\end{tabularx}
+\caption{Complete ledger of the 19 machine-checked public theorems in \texttt{M8\_G3\_Unification.lean}.}
+\label{tab:lean_ledger}
+\end{table}
+
+\clearpage
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}
