@@ -3,6 +3,7 @@ message: "AI-generated research artifact (heuristic guidance & curation: Josh Ro
 title: "Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy, and Hyper-K / DUNE / FCC-hh Falsifiability Atlas"
 type: software
 version: "1.0.0"
+doi: 10.5281/zenodo.25071142
 repository-code: "https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas"
 date-released: "2026-12-10"
 license: Apache-2.0

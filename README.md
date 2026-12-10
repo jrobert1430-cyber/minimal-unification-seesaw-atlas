@@ -1,7 +1,9 @@
 # Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy, and Hyper-K / DUNE / FCC-hh Falsifiability Atlas (`DOI-67`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25071142.svg)](https://doi.org/10.5281/zenodo.25071142)
+
 **Provenance:** Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts — no human authorship of derivations, proofs, code, or prose; not yet human peer-reviewed)  
-**Zenodo DOI:** Pending publication sign-off  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25071142`](https://doi.org/10.5281/zenodo.25071142) · `v1.0.0` DOI [`10.5281/zenodo.25071143`](https://zenodo.org/records/25071143)
 **Date:** 2026-12-10  
 **License:** Dual `Apache-2.0` (code, verification scripts, Lean 4 proofs) + `CC-BY-4.0` (manuscript & audit prose)
 
