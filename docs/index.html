@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy &amp; Falsifiability Atlas (DOI-67)</title>
+  <meta name="description" content="Two-loop Machacek-Vaughn RGE atlas, SymPy tensor verifier, and Lean 4.36.0 formal proofs (19/19 theorems, 0 sorry) establishing the C1-vs-C2 seesaw dichotomy and Hyper-K/FCC-hh falsifiability window.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.42rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.accent { color: var(--accent); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.90rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-accent { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">DOI-67 · Certified Two-Loop RGE &amp; Lean 4.36.0 Proof Archive</div>
+  <h1>Minimal Anomaly-Free Gauge Unification, Type-I/III Seesaw Dichotomy &amp; Falsifiability Atlas</h1>
+  <p class="lead">Machine-checked Lean 4.36.0 proofs (<code>19/19</code> theorems, <code>0 sorry</code>), exact SymPy Machacek–Vaughn tensor contractions, and SciPy two-loop RGEs establishing how seesaw neutrino masses split minimal non-SUSY unification and trap Champion C2 inside Hyper-Kamiokande and HL-LHC/FCC-hh reach.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/M8_G3_Unification.lean">M8_G3_Unification.lean</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/paper/main.pdf">Manuscript (PDF)</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/audit/CRITIC_M8_SIGNOFF.md">Blind-Critic Sign-Off</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.25071142">Zenodo DOI</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Adding Type-III Majorana triplets <code>Σ ~ F_M(1,3,0)</code> destabilizes the Higgs quartic at <strong>5× the Type-I rate</strong> (<code>Δβ_λ^(1) = −40 M_Σ² m_ν² / v⁴</code> vs. <code>−8</code>, convention-invariant) and triggers a sharp <strong>C1-vs-C2 structural dichotomy</strong>. <strong>Champion C1</strong> (<code>S_R(8,1,0) + F_VL(3,2,1/6)</code>) is <strong>100% killed</strong> (<code>0/7</code>) for all <code>n_Σ ∈ {1,2,3}</code>, while <strong>Champion C2</strong> (<code>F_VL(6̄,1,2/3) + F_M(1,5,0)</code>) survives all <code>n_Σ ∈ {1,2,3}</code> via a 5:1 <code>SU(2)</code>-index trade-off and yields the standalone boundary twin <strong><code>C2-3Sigma</code></strong> (<code>M_Σ = 25.970 TeV</code>, <code>min λ = +0.01698</code>). Across all PDG ±1σ and two-loop <code>R=2,5</code> GUT threshold bands, C2 is trapped in <code>M_6 ∈ [3.0, 5.34] TeV</code> (Nath <code>A_R=2.5</code>) with <strong>100% of its space below Hyper-K 10 yr</strong> (<code>7.8 × 10³⁴ yr</code>).
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Lean 4.36.0 Kernel</div>
+      <div class="v good">19 / 19</div>
+      <div class="s">0 sorry · 0 warnings · 0 Mathlib</div>
+    </div>
+    <div class="stat">
+      <div class="k">Type-III / Type-I Ratio</div>
+      <div class="v accent">5.000×</div>
+      <div class="s">−40 vs. −8 (Pauli &amp; half-Pauli)</div>
+    </div>
+    <div class="stat">
+      <div class="k">C1 Type-III Survival</div>
+      <div class="v bad">0 / 7 killed</div>
+      <div class="s">n_Σ ∈ {1,2,3} · C1_common &amp; C1_split</div>
+    </div>
+    <div class="stat">
+      <div class="k">C2 Hard Window (A_R=2.5)</div>
+      <div class="v good">3.0–5.34 TeV</div>
+      <div class="s">100% below Hyper-K 10 yr (7.8e34 yr)</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Proton lifetime tau(p -> e+ pi0) versus experimental limits and C1-vs-C2 Type-I/III seesaw dichotomy">
+    <figcaption><strong>Left:</strong> Two-loop proton lifetime predictions (Nath <code>A_R=2.5</code> central and Yoo22 upper edge) against Super-K (<code>2.4e34 yr</code>), Hyper-K 10 yr (<code>7.8e34 yr</code>), and Hyper-K 20 yr (<code>1.3e35 yr</code>). <strong>Right:</strong> Type-I survival across all champions versus the sharp Type-III C1-killed / C2-surviving dichotomy and boundary twin <code>C2-3Sigma</code>.</figcaption>
+  </figure>
+
+  <h2>1. Certified Benchmark Models (2-Loop SM + PDG 2024)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Benchmark Model</th>
+        <th>Mass Spectrum</th>
+        <th class="num">M_GUT (GeV)</th>
+        <th class="num">α_GUT⁻¹</th>
+        <th class="num">min λ (m_t* GeV)</th>
+        <th class="num">τ_p Nath / Aoki17 / Yoo22 (yr)</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pure SM</strong> (PDG 2024)</td>
+        <td>—</td>
+        <td class="num">No unif.</td>
+        <td class="num">—</td>
+        <td class="num pill-bad">-0.011293 (170.829)</td>
+        <td class="num">—</td>
+        <td class="pill-bad">-6.00σ metastable</td>
+      </tr>
+      <tr>
+        <td><strong><code>C1_common</code></strong></td>
+        <td><code>M = 36.937 TeV</code></td>
+        <td class="num">1.4400e16</td>
+        <td class="num">36.978</td>
+        <td class="num pill-good">+0.001151 (172.763)</td>
+        <td class="num">1.37e36 / 1.69e36 / 2.31e36</td>
+        <td>Safe from HK 20 yr; above FCC-hh</td>
+      </tr>
+      <tr>
+        <td><strong><code>C1_split_3TeV</code></strong></td>
+        <td><code>M_8=3.0, M_Q=18.013 TeV</code></td>
+        <td class="num">1.8878e16</td>
+        <td class="num">36.775</td>
+        <td class="num pill-good">+0.003656 (173.193)</td>
+        <td class="num">4.00e36 / 4.93e36 / 6.74e36</td>
+        <td class="pill-accent">HL-LHC + FCC-hh probe S_R, F_VL</td>
+      </tr>
+      <tr>
+        <td><strong><code>C2_3TeV</code></strong></td>
+        <td><code>M_6=3.0 TeV, M_5=1.388e9 GeV</code></td>
+        <td class="num">6.6177e15</td>
+        <td class="num">27.966</td>
+        <td class="num pill-good">+0.012861 (174.922)</td>
+        <td class="num">3.49e34 / 4.30e34 / 5.89e34</td>
+        <td class="pill-good">100% inside HK 10 yr + HL-LHC/FCC-hh</td>
+      </tr>
+      <tr>
+        <td><strong><code>C2-3Sigma</code></strong></td>
+        <td><code>M_6=3.0, M_Σ=25.970 TeV</code></td>
+        <td class="num">6.6267e15</td>
+        <td class="num">27.961</td>
+        <td class="num pill-good">+0.016977</td>
+        <td class="num">3.51e34 / — / 5.92e34</td>
+        <td class="pill-good">Simultaneous HK 10 yr + FCC-hh</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. C1 vs. C2 Type-I / II / III Seesaw Dichotomy</h2>
+  <ul>
+    <li><strong>Type-I Seesaw (<code>3 × F_M(1,1,0)</code>):</strong> Preserves exact two-loop unification (<code>Δb = ΔB = 0</code>) across all benchmarks, with vacuum-stable ceilings <code>M_N^max = 8.788e13–4.319e14 GeV</code> (<code>+4.94</code> to <code>+5.64</code> decades above the <code>10⁹ GeV</code> Davidson–Ibarra leptogenesis floor).</li>
+    <li><strong>Type-II Scalar Triplet Control (<code>S_C(1,3,1) @ 10¹⁰ GeV</code>):</strong> Fails Super-K on both <code>C1_common</code> (<code>τ_p = 3.755e32 yr</code>, <code>min λ = −0.00571</code>) and <code>C2_3TeV</code> (<code>τ_p = 1.235e33 yr</code>).</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>Model + Type-III Variant</th>
+        <th class="num">(b₁ − b₂)_UV^(1L)</th>
+        <th class="num">Grid</th>
+        <th>Exact M_Σ Window (GeV)</th>
+        <th>Mechanism &amp; Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>C1_common</code> + <code>n_Σ ∈ {1,2,3}</code></td>
+        <td class="num">≥ +1.40</td>
+        <td class="num pill-bad">0/7 each</td>
+        <td><code>None</code></td>
+        <td class="pill-bad">100% killed: NO_UNIF_ROOT, Super-K (&lt;1.23e34 yr), or min λ &lt; 0</td>
+      </tr>
+      <tr>
+        <td><code>C1_split_3TeV</code> + <code>n_Σ ∈ {1,2,3}</code></td>
+        <td class="num">≥ +1.40</td>
+        <td class="num pill-bad">0/7 each</td>
+        <td><code>None</code></td>
+        <td class="pill-bad">100% killed: NO_UNIF_ROOT / SK collapse; high-M_Σ fails min λ &lt; 0</td>
+      </tr>
+      <tr>
+        <td><code>C2_3TeV</code> + Hybrid <code>n_Σ = 1</code></td>
+        <td class="num">+7/5 = +1.40</td>
+        <td class="num pill-good">13/13 (Br 0)</td>
+        <td><code>[1.0e3, 1.6436e14]</code></td>
+        <td class="pill-good">Survives (+4.01 dec &gt; 1.6e10 GeV); min λ = +0.0124..+0.0146</td>
+      </tr>
+      <tr>
+        <td><code>C2_3TeV</code> + Pure <code>n_Σ = 2</code></td>
+        <td class="num">+1/15 = +0.067</td>
+        <td class="num pill-good">7/7 (Br 1)</td>
+        <td><code>[1.0e3, 1.6324e14]</code></td>
+        <td class="pill-good">Branch-1 double crossing via ΔB₂₂=560/3; min λ = +0.0122..+0.0172</td>
+      </tr>
+      <tr>
+        <td><code>C2_3TeV</code> + Pure <code>n_Σ = 3</code></td>
+        <td class="num">−19/15 = −1.267</td>
+        <td class="num pill-good">6/7 (Br 1)</td>
+        <td><code>[2.5970e4, 1.6149e14]</code></td>
+        <td class="pill-good">Branch-1 above C2-3Sigma boundary; min λ = +0.0121..+0.0148</td>
+      </tr>
+      <tr>
+        <td><strong>Boundary Twin <code>C2-3Sigma</code></strong></td>
+        <td class="num">+27/5 = +5.40</td>
+        <td class="num pill-accent">Exact Root</td>
+        <td><code>M_Σ = 25,970.028 GeV</code></td>
+        <td class="pill-good">M_5 → M_GUT limit: τ_p = 3.508e34 yr (HK10) · FCC-hh probe</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Hard Bounded Window &amp; Falsifiability Trajectory for C2</h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">M_6 (TeV)</th>
+        <th class="num">M_5 (GeV)</th>
+        <th class="num">M_GUT (GeV)</th>
+        <th class="num">τ_p Nath 2.5 (yr)</th>
+        <th class="num">τ_p Yoo22 2.5 (yr)</th>
+        <th class="num">min λ</th>
+        <th>Super-K / Hyper-K 10 yr Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">3.0</td>
+        <td class="num">1.388e9</td>
+        <td class="num">6.618e15</td>
+        <td class="num">3.490e34</td>
+        <td class="num">5.887e34</td>
+        <td class="num">+0.01286</td>
+        <td class="pill-good">Super-K OK · Hyper-K 10 yr probes</td>
+      </tr>
+      <tr>
+        <td class="num">4.0</td>
+        <td class="num">1.546e9</td>
+        <td class="num">6.296e15</td>
+        <td class="num">2.892e34</td>
+        <td class="num">4.880e34</td>
+        <td class="num">+0.01159</td>
+        <td class="pill-good">Super-K OK · Hyper-K 10 yr probes</td>
+      </tr>
+      <tr>
+        <td class="num">5.0</td>
+        <td class="num">1.680e9</td>
+        <td class="num">6.060e15</td>
+        <td class="num">2.503e34</td>
+        <td class="num">4.223e34</td>
+        <td class="num">+0.01066</td>
+        <td class="pill-good">Super-K OK · Hyper-K 10 yr probes (ceil: 5.34 TeV)</td>
+      </tr>
+      <tr>
+        <td class="num">8.0</td>
+        <td class="num">2.002e9</td>
+        <td class="num">5.594e15</td>
+        <td class="num">1.852e34</td>
+        <td class="num">3.124e34</td>
+        <td class="num">+0.00886</td>
+        <td class="pill-bad">Killed by Super-K (2.4e34 yr) under Nath 2.5</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Assumptions, Verification &amp; How to Reproduce</h2>
+  <ul>
+    <li><strong>Proton-decay scope:</strong> Assumes minimal <code>SU(5)</code> dimension-6 <code>X,Y</code>-boson mediation (<code>A_R = 2.5</code> central, checked at <code>A_R = 3.0</code>) without fine-tuned flavor cancellations or split GUT multiplets beyond <code>R ∈ [1/5, 5]</code>.</li>
+    <li><strong>Two-loop Yukawa scheme sensitivity:</strong> Exact Machacek–Vaughn III contractions verified symbolically in <a href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/verify/verify_mv_rges.py"><code>verify/verify_mv_rges.py</code></a>; residual scheme uncertainty across <code>{MV III +16, collinear -40, 1L-yuk}</code> is bounded at <code>≤ 0.75%</code>.</li>
+    <li><strong>Formal audit &amp; receipts:</strong> Independent Blind-Critic sign-off in <a href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/audit/CRITIC_M8_SIGNOFF.md"><code>audit/CRITIC_M8_SIGNOFF.md</code></a> (<code>0 P0 / 0 P1 / 0 P2</code>), full technical dossier in <a href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/audit/REPORT_M8.md"><code>audit/REPORT_M8.md</code></a>, and machine-verified SHA-256 receipts in <a href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas/blob/main/verify/verification_receipt.json"><code>verify/verification_receipt.json</code></a>.</li>
+  </ul>
+  <pre><code>make all           # Run Lean 4.36.0 kernel + SymPy/SciPy verifiers + LaTeX build
+lake build         # Build M8_G3_Unification via pinned leanprover/lean4:v4.36.0
+make verify-lean   # Verify all 19/19 theorems (0 sorry, 0 warnings)
+make verify-py     # Re-run SymPy MV checks + SciPy 2-loop atlas (11/11 controls PASS)</code></pre>
+
+  <footer>
+    Autonomous AI Research Agents (Heuristic Guidance &amp; Curation: Josh Roberts · not yet human peer-reviewed) · Concept DOI <a href="https://doi.org/10.5281/zenodo.25071142">10.5281/zenodo.25071142</a> · Dual <code>Apache-2.0</code> / <code>CC-BY-4.0</code> License · <a href="https://github.com/jrobert1430-cyber/minimal-unification-seesaw-atlas">View Source on GitHub</a>.
+  </footer>
+</main>
+</body>
+</html>
